@@ -1,0 +1,401 @@
+/* Consolidated stylesheet for: Inicio.html, Bar.html, Login.html, Public.html
+   Keep this file as 'styles.css' and link it after Bootstrap in each HTML:
+   <link href="styles.css" rel="stylesheet">
+
+   Note: uses :has() to detect the login page (browser support modern). If you need broad legacy support
+   you can keep the inline <style> in Login.html or add a body class there.
+*/
+
+/* ---- Base / Common ---- */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background-color: #0F0F1A;
+    color: #E0E0E0;
+    font-family: 'Segoe UI', 'Inter', sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+    /* If the page contains the login container, use the gradient background (Login.html) */
+    body:has(.login-container) {
+        background: linear-gradient(135deg, #1a1a2e, #16213e);
+        color: #fff;
+    }
+
+/* Navbar (shared) */
+.custom-navbar {
+    background-color: #181828;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+    .custom-navbar a {
+        color: #ddd !important;
+    }
+
+        .custom-navbar a:hover {
+            color: #fff !important;
+        }
+
+/* Menu button (hamburger) */
+.menu-btn {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background-color: transparent;
+    border: none;
+    z-index: 1000;
+    cursor: pointer;
+}
+
+    .menu-btn .navbar-toggler-icon {
+        width: 30px;
+        height: 30px;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='white' stroke-width='2' stroke-linecap='round' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+
+    .menu-btn:hover {
+        transform: scale(1.1);
+        transition: transform 0.2s ease;
+        opacity: 0.8;
+    }
+
+/* Lateral menu */
+.menu-lateral {
+    position: fixed;
+    top: 0;
+    left: -250px; /* oculto */
+    width: 250px;
+    height: 100%;
+    background-color: #181828;
+    padding-top: 80px;
+    transition: left 0.3s ease;
+    z-index: 999;
+}
+
+    .menu-lateral a {
+        display: block;
+        padding: 15px 20px;
+        color: #ddd;
+        text-decoration: none;
+        font-size: 1.1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+        .menu-lateral a:hover {
+            background-color: #24243a;
+            color: #fff;
+        }
+
+/* Modal styling (shared) */
+.modal-content {
+    background-color: #1a1a2e;
+    color: #f8f9fa;
+    border-radius: 12px;
+}
+
+.modal-header, .modal-footer {
+    border-color: #333;
+}
+
+.btn-close.btn-close-white {
+    filter: invert(1) brightness(0.9);
+}
+
+/* Footer and social icons */
+footer.footer {
+    text-align: center;
+    padding: 2rem 0;
+    color: #777;
+    border-top: 1px solid #2c2c3d;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+}
+
+.social-icons a {
+    color: #aaa;
+    margin: 0 8px;
+    font-size: 1.2rem;
+    transition: color 0.2s;
+}
+
+    .social-icons a:hover {
+        color: #fff;
+    }
+
+/* ---- Page: Inicio.html (cards, carousel) ---- */
+header {
+    background-color: #181828;
+    padding: 2rem 0;
+    text-align: center;
+    margin-top: 56px;
+}
+
+    header h1 {
+        font-weight: 700;
+        color: #fff;
+    }
+
+    header p {
+        color: #bbb;
+    }
+
+.intro-text {
+    text-align: center;
+    margin: 2rem auto;
+    max-width: 700px;
+    color: #ccc;
+}
+
+.article-card {
+    background-color: #1C1C2B;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+}
+
+    .article-card:hover {
+        transform: translateY(-5px);
+    }
+
+.carousel-inner img {
+    height: 220px;
+    object-fit: cover;
+}
+
+.article-content {
+    padding: 1rem 1.2rem;
+}
+
+.article-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.article-description {
+    color: #aaa;
+    font-size: 0.95rem;
+    margin: 0.5rem 0;
+}
+
+.article-zone {
+    font-size: 0.85rem;
+    color: #999;
+}
+
+/* ---- Page: Bar.html (club section, parallax) ---- */
+header {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+    background-color: #181828;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-top: 56px;
+}
+
+    header h1 {
+        color: #fff;
+        font-weight: 700;
+    }
+
+    header p {
+        color: #aaa;
+        font-size: 0.95rem;
+    }
+
+.parallax1 {
+    background-image: url('https://vidanocturnagdl.com/wp-content/uploads/2024/02/santa.jpg');
+   
+    min-height: 500px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: scroll;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+.parallax2 {
+    background-image: url('https://scontent.fgdl5-3.fna.fbcdn.net/v/t51.75761-15/468839023_18031210295601059_6793234365033187307_n.jpg?stp=dst-jpg_p180x540_tt6&_nc_cat=108&ccb=1-7&_nc_sid=127cfc&_nc_ohc=lcFsfLQlqx8Q7kNvwEW2KfH&_nc_oc=Adn-driERsbRUXqrwm_TjzThRMSu5GumQH9WtRbllEsyHLF1MsAMGgwEoHPAuKdOfKo&_nc_zt=23&_nc_ht=scontent.fgdl5-3.fna&_nc_gid=unn9JTwOUgmd01w_drEnmw&oh=00_AfmqUSl0zUL70AvH62G8xfoo87XyEFC3mXvW3pCQ1ZRG_A&oe=69374AE4');
+    min-height: 500px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: scroll;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+.parallax3 {
+    background-image: url('https://setlist.me/wp-content/uploads/2019/09/bar-americas-nina.jpg');
+    min-height: 500px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: scroll; 
+    border-radius: 10px;
+    margin-top: 20px;
+}
+.parallax4 {
+    background-image: url('https://img.chilango.com/2018/09/m-r-bar-club-3.jpg');
+    min-height: 500px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: scroll;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+
+.club-section h2 {
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.club-section p {
+    color: #ccc;
+    font-size: 0.95rem;
+    text-align: justify;
+}
+
+.info-list {
+    margin-top: 1.5rem;
+}
+
+    .info-list h5 {
+        color: #fff;
+        margin-bottom: 0.5rem;
+    }
+
+    .info-list ul {
+        list-style: none;
+        padding: 0;
+        color: #bbb;
+    }
+
+        .info-list ul li::before {
+            content: "• ";
+            color: #9f5cff;
+        }
+
+    .info-list p {
+        color: #bbb;
+    }
+
+/* ---- Page: Public.html (form container) ---- */
+body:not(:has(.login-container)) .formulario-container,
+.formulario-container {
+    max-width: 600px;
+    margin: auto;
+    background-color: #1a1a2e;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+.form-label {
+    color: #ccc;
+}
+
+.btn-publicar {
+    background-color: #6c63ff;
+    color: white;
+    font-weight: bold;
+}
+
+    .btn-publicar:hover {
+        background-color: #5548ff;
+    }
+
+/* ---- Page: Login.html (login container + form controls) ---- */
+.login-container {
+    max-width: 420px;
+    margin: 100px auto 40px;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 30px;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+    .login-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-weight: 700;
+        color: #fff;
+    }
+
+    .login-container .form-control {
+        background-color: rgba(255,255,255,0.15);
+        border: none;
+        color: #fff;
+    }
+
+        .login-container .form-control::placeholder {
+            color: #ddd;
+        }
+
+.btn-login {
+    width: 100%;
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #6c63ff;
+    border: none;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s;
+    color: white;
+}
+
+    .btn-login:hover {
+        background-color: #5548ff;
+    }
+
+.extra-links {
+    text-align: center;
+    margin-top: 15px;
+}
+
+    .extra-links a {
+        color: #9f9fff;
+        text-decoration: none;
+    }
+
+        .extra-links a:hover {
+            text-decoration: underline;
+        }
+
+/* Small helpers and responsive tweaks */
+.container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+@media (max-width: 576px) {
+    .parallax {
+        min-height: 260px;
+        background-attachment: scroll;
+    }
+
+    .carousel-inner img {
+        height: 160px;
+    }
+
+    .login-container {
+        margin: 60px 16px;
+    }
+}
+
+/* End of stylesheet */
