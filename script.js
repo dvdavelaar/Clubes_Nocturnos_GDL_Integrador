@@ -8,13 +8,26 @@
 /* ------------------ Utilidades y sesión ------------------ */
 async function fetchSession() {
     try {
-        const res = await fetch("http://localhost:3000/session");
-        return await res.json();
+        const res = await fetch("http://localhost:3000/session", { cache: "no-store" });
+        // comprobar status
+        if (!res.ok) {
+            console.warn("fetchSession: respuesta no OK", res.status, res.statusText);
+            return { logged: false, error: `HTTP ${res.status}` };
+        }
+        // intentar parsear json con control
+        const json = await res.json().catch(err => {
+            console.error("fetchSession: fallo parseando JSON:", err);
+            return null;
+        });
+        if (!json) return { logged: false, error: "invalid_json" };
+        return json;
     } catch (e) {
-        console.error("Error al obtener sesion:", e);
-        return { logged: false };
+        console.error("Error al obtener sesion (fetchSession):", e);
+        return { logged: false, error: e.message || String(e) };
     }
 }
+
+
 
 window.cerrarSesion = window.cerrarSesion || (async function () {
     try {
@@ -157,28 +170,53 @@ async function cargarPublicaciones() {
 
 /* ------------------ Manejo del menú lateral (botón) ------------------ */
 /* initMenuToggle - versión robusta con diagnóstico y fallback */
+/* initMenuToggle - versión extra robusta y diagnóstica */
 function initMenuToggle() {
-    // función que realmente enlaza el listener
     const attach = (btn, menu) => {
         if (!btn || !menu) {
             console.warn("initMenuToggle.attach: elementos ausentes", { btn, menu });
             return;
         }
         if (btn.dataset.menuInitialized) return;
-        btn.addEventListener("click", () => {
+
+        // Si menu.style.left no tiene valor, setearlo cerrado
+        if (!menu.style.left) {
+            // tratar estado inicial con CSS computado: si no hay left explícito, forzamos cerrado
+            menu.style.left = "-250px";
+        }
+
+        btn.addEventListener("click", async () => {
             try {
-                // Usamos getComputedStyle para saber el valor actual (más fiable)
+                // toggle visual
                 const currentLeft = window.getComputedStyle(menu).left;
-                // si no hay valor, lo tratamos como cerrado
-                if (currentLeft === "0px") {
-                    menu.style.left = "-250px";
-                } else {
-                    menu.style.left = "0px";
+                const opening = currentLeft !== "0px";
+                menu.style.left = opening ? "0px" : "-250px";
+
+                // Si vamos a abrir, cargar el contenido del menú (lazy-load)
+                if (opening) {
+                    // mostrar mensaje de carga mientras se resuelve
+                    const previous = menu.innerHTML;
+                    menu.innerHTML = `<div style="padding:1rem;">Cargando menú...</div>`;
+
+                    try {
+                        // llamar a revisarSesion (que usa fetchSession internamente)
+                        await window.revisarSesion();
+                        // si revisarSesion produjo contenido, lo tendrá; si no, lo dejamos como estaba
+                        // pero comprobamos y mostramos aviso si sigue vacío
+                        if (!menu.innerHTML || menu.innerHTML.trim() === "") {
+                            menu.innerHTML = previous || `<div style="padding:1rem;">No hay contenido para mostrar.</div>`;
+                        }
+                    } catch (err) {
+                        console.error("initMenuToggle: error al cargar contenido del menu:", err);
+                        menu.innerHTML = `<div style="padding:1rem; color: #ffdddd;">Error cargando menú.</div>`;
+                    }
                 }
+
             } catch (err) {
                 console.error("Error al togglear menu:", err);
             }
         });
+
         btn.dataset.menuInitialized = "true";
         console.log("initMenuToggle: listener adjuntado al boton del menu.");
     };
@@ -192,7 +230,6 @@ function initMenuToggle() {
         return;
     }
 
-    // si no existen aún, instalar un observer que detecte cuando aparezcan (hasta 5s)
     console.warn("initMenuToggle: botón o menu no encontrados en el momento. Instalando observer para esperar elementos...");
     const observer = new MutationObserver((mutations, obs) => {
         const btnNow = document.querySelector(".menu-btn");
@@ -205,7 +242,6 @@ function initMenuToggle() {
 
     observer.observe(document.documentElement || document.body, { childList: true, subtree: true });
 
-    // timeout de seguridad: si a los 5s no aparecen, avisar en consola y desconectar
     setTimeout(() => {
         if (!document.querySelector(".menu-btn") || !document.getElementById("menu-lateral")) {
             console.error("initMenuToggle: después de 5s los elementos no aparecieron. Revisa que tu HTML tenga `.menu-btn` e `#menu-lateral` y que no haya errores JS anteriores.");
@@ -213,6 +249,8 @@ function initMenuToggle() {
         }
     }, 5000);
 }
+
+
 
 
 /* ------------------ Handlers de formularios (Login y Publicar) ------------------ */
